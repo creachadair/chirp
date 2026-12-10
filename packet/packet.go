@@ -57,7 +57,6 @@ func (b *Builder) Reset() { b.buf = b.buf[:0] }
 // Write implements [io.Writer] appending the data written to b.
 // This implementation never reports an error.
 func (b *Builder) Write(data []byte) (int, error) {
-	b.Grow(len(data))
 	b.buf = append(b.buf, data...)
 	return len(data), nil
 }
